@@ -2,7 +2,7 @@
 
 Trang web đếm ngược đến Tết Nguyên Đán, **tự động chạy theo từng năm** – không cần sửa code mỗi khi sang năm mới.
 
-🌐 https://countdown.minhhieuphamit.site
+🌐 https://minhhieuphamit.github.io/CountdownLunarNewYear/
 
 ## Tính năng
 
@@ -49,4 +49,4 @@ node tests/lunar.test.js
 
 ## Triển khai
 
-Trang chạy trên GitHub Pages với tên miền trong file `CNAME`.
+Trang chạy trên GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root) tại địa chỉ mặc định `https://minhhieuphamit.github.io/CountdownLunarNewYear/`. Mọi đường dẫn trong trang đều là đường dẫn tương đối nên chạy được dưới thư mục con của GitHub Pages.
