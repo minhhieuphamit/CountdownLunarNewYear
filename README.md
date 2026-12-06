@@ -18,7 +18,7 @@ Trang web đếm ngược đến Tết Nguyên Đán, **tự động chạy theo
   | Mùng 2 – mùng 3 | "Sắp hết Tết rồi!" – đếm ngược đến hết mùng 3 |
   | Sau mùng 3 | Tự động chuyển sang đếm ngược Tết năm sau |
 - Xem bất kỳ năm nào: nút **‹ ›**, phím mũi tên ← →, hoặc đường dẫn `?nam=2030`.
-- **Tự phát nhạc Tết khi vào trang** (nếu trình duyệt chặn thì nhạc bật ở lần chạm/bấm đầu tiên; đã tắt nhạc thì lần sau không tự phát).
+- **Tự phát nhạc Tết khi vào trang.** Trình duyệt chặn phát nhạc có tiếng trước khi người xem tương tác; khi đó trang hiện lời nhắc "Chạm vào bất kỳ đâu để bật nhạc Tết" và bật nhạc ở lần bấm/chạm/gõ phím đầu tiên. Đã tắt nhạc thì lần sau không tự phát.
 - Lịch Tết 6 năm tới, nút bật/tắt nhạc, nút chia sẻ, hiệu ứng hoa mai rơi (tự tắt nếu thiết bị bật "giảm chuyển động").
 - Tiêu đề trang & thẻ meta (SEO, Facebook) tự cập nhật theo năm.
 - Không phụ thuộc thư viện ngoài (đã bỏ jQuery).
