@@ -1,155 +1,380 @@
-html,
-body,
-div,
-span,
-h1,
-h2 {
-    padding: 0;
-    border: 0;
-    margin: 0;
-    background: transparent;
-    font-size: 100%;
-    font-weight: inherit;
-    vertical-align: baseline;
+:root {
+    --red-900: #5c0606;
+    --red-700: #8e0b0b;
+    --red-500: #c4161c;
+    --gold: #ffd54a;
+    --gold-soft: #ffe9a8;
+    --cream: #fff8e7;
+    --card: rgba(255, 255, 255, 0.1);
+    --card-border: rgba(255, 213, 74, 0.45);
+    --font-title: "Dancing Script", cursive;
+    --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.clearfix:after {
-    content: "\00A0";
-    display: block;
-    clear: both;
-    visibility: hidden;
-    line-height: 0;
-    height: 0;
-}
-
-html[xmlns] .clearfix {
-    display: block;
-}
-
-* html .clearfix {
-    height: 1%;
-}
-
-a {
-    color: #FF0;
-    text-decoration: none;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
-    height: 100%;
-    background: rgb(158, 11, 11) url(bg.png) top center;
-    overflow: hidden;
-    text-align: center;
+    background: var(--red-900);
+}
+
+/* Nền cố định – dùng lớp giả thay cho background-attachment: fixed (không chạy trên iOS) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at top, rgba(196, 22, 28, 0.55), transparent 60%),
+        linear-gradient(rgba(92, 6, 6, 0.55), rgba(92, 6, 6, 0.85)),
+        var(--red-700) url(bg.png) center top / cover no-repeat;
+    transition: opacity 1s ease;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background:
+        radial-gradient(ellipse at bottom, rgba(255, 213, 74, 0.9) 0%, rgba(196, 22, 28, 0.95) 70%),
+        var(--red-500) url(bg.png) center top / cover no-repeat;
+    transition: opacity 1s ease;
+}
+
+html[data-phase="eve"] body::after,
+html[data-phase="newyear"] body::after,
+html[data-phase="ending"] body::after {
+    opacity: 1;
 }
 
 body {
-    font-size: 1.6em;
-    background: transparent;
-    color: #ffffff;
-    font-family: 'Dancing Script', Helvetica, Arial, sans-serif;
-    background-size: cover;
-}
-
-#topbar {
-    background-color: #000;
-    padding: 5px 0;
-}
-
-#main {
-    max-width: 1100px;
-    margin: auto;
-    margin-top: 5%;
-}
-
-.colorlight {
-    text-shadow: 0 0 10px #efe81d, 0 0 20px #efe81d, 0 0 30px #efe81d, 0 0 40px #f80f1f, 0 0 70px #f80f1f, 0 0 80px #f80f1f, 0 0 100px #f80f1f, 0 0 150px #f80f1f;
-}
-
-h1,
-h2 {
-    color: #efe81d;
-    font-size: 3em;
-    margin: .35em 0 0;
-}
-
-h2 {
-    margin: 0;
-}
-
-h3 {
-    text-align: center;
-    font-size: 20px;
-    margin: 0 0 0;
-
-}
-
-.clock {
-    float: left;
-    overflow: hidden;
-    background-color: #fff;
-    color: #efe81d;
-    border-radius: 30%;
     position: relative;
-    width: 20%;
-    height: 0;
-    padding-bottom: 20%;
-    margin: 3% 0 3% 4%;
-    font-weight: 500%;
+    z-index: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--cream);
+    font-family: var(--font-body);
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
 }
 
-.clock .num {
-    font-size: 350%;
-    font-weight: 700;
-    height: 0;
-    line-height: 190%;
-}
-
-.clock .text {
-    font-size: 130%;
-    text-transform: uppercase;
-    background-color: #eee;
-    position: absolute;
-    bottom: 0;
+#petals {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    line-height: 180%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.clock.tet {
-    background-color: #f6361e;
+main,
+.footer {
+    position: relative;
+    z-index: 1;
 }
 
-.clock.tet .text {
-    background-color: #d00120;
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: clamp(24px, 6vh, 72px) 16px 32px;
 }
 
-@media (max-width: 767px) {
-    body {
-        font-size: 14px;
+.noscript {
+    padding: 1em;
+    background: var(--red-900);
+}
+
+/* ---------- Tiêu đề ---------- */
+.status {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+html[data-phase="newyear"] .status {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff3, 0 0 20px var(--gold); }
+    to { text-shadow: 0 0 20px #fff8, 0 0 45px var(--gold), 0 0 70px #ff6f00; }
+}
+
+.year-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 24px);
+    margin-top: 8px;
+}
+
+.tet-name {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    line-height: 1.15;
+    color: var(--gold);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+}
+
+.tet-name .emoji {
+    font-family: initial;
+    font-size: 0.75em;
+    margin-right: 0.15em;
+}
+
+.nav-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--gold);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: rgba(255, 213, 74, 0.2);
+    transform: scale(1.08);
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.tet-date {
+    margin: 10px auto 0;
+    max-width: 640px;
+    font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+    text-wrap: balance;
+    color: var(--gold-soft);
+    opacity: 0.95;
+}
+
+/* ---------- Đồng hồ ---------- */
+.clock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(10px, 2.5vw, 28px);
+    margin: clamp(24px, 5vh, 48px) auto 0;
+    max-width: 880px;
+}
+
+.cell {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.num {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 28px) 4px;
+    font-size: clamp(2.2rem, 9vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cell {
+    container-type: inline-size;
+}
+
+/* Số ngày 3–4 chữ số: co theo bề rộng ô để không tràn */
+.num[data-len="3"] {
+    font-size: min(clamp(2.2rem, 9vw, 5.5rem), 40cqi);
+}
+
+.num[data-len="4"] {
+    font-size: min(clamp(2.2rem, 9vw, 5.5rem), 30cqi);
+}
+
+.label {
+    padding: 8px 4px;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-900);
+    background: linear-gradient(var(--gold-soft), var(--gold));
+}
+
+html[data-phase="newyear"] .cell {
+    background: rgba(196, 22, 28, 0.85);
+}
+
+html[data-phase="newyear"] .label {
+    font-family: var(--font-title);
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.wish {
+    margin: 24px 0 0;
+    font-family: var(--font-title);
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--gold);
+}
+
+/* ---------- Nút ---------- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: clamp(24px, 4vh, 40px);
+}
+
+.pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--cream);
+    font: 600 0.95rem var(--font-body);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pill:hover {
+    background: rgba(255, 213, 74, 0.2);
+}
+
+.pill[aria-pressed="true"] {
+    background: var(--gold);
+    color: var(--red-900);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Lịch Tết các năm ---------- */
+.upcoming {
+    margin: clamp(32px, 6vh, 56px) auto 0;
+    max-width: 660px;
+}
+
+.upcoming h2 {
+    margin: 0 0 14px;
+    font-family: var(--font-title);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--gold);
+}
+
+.upcoming ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.upcoming a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 213, 74, 0.25);
+    background: rgba(0, 0, 0, 0.18);
+    color: var(--cream);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.upcoming a:hover {
+    background: rgba(255, 213, 74, 0.15);
+}
+
+.upcoming a[aria-current="true"] {
+    border-color: var(--gold);
+    background: rgba(255, 213, 74, 0.2);
+}
+
+.u-emoji {
+    font-size: 1.6rem;
+}
+
+.u-name {
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.u-date {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.footer {
+    padding: 16px;
+    font-size: 0.8rem;
+    color: var(--gold-soft);
+    opacity: 0.7;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+    .upcoming ul {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    h2 {
-        font-size: 1.6em;
+    .clock {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 360px;
     }
 
-    @media (max-width: 480px) {
-        .clock {
-            width: 35%;
-            padding-bottom: 35%;
-            margin: 5% 0 0 10%;
-        }
-
-        h1 {
-            margin-top: .55em;
-        }
+    .cell {
+        border-radius: 18px;
     }
 
-    @media only screen and (max-width: 767px) and (orientation: landscape) {
-        #main {
-            margin-top: 1%;
-        }
+    .num {
+        font-size: 3rem;
+    }
 
-        h1 {
-            margin-top: 0;
-        }
+    .nav-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
