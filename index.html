@@ -1,98 +1,111 @@
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <link rel='shortcut icon' href='logo.jpg' />
-
-    <title>Đếm ngược đến Tết Nguyên Đán Giáp Thìn 2024</title>
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#8e0b0b">
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
+    <!-- Tiêu đề & mô tả mặc định; js/app.js sẽ cập nhật theo năm đang đếm ngược -->
+    <title>Đếm ngược đến Tết Nguyên Đán</title>
     <meta name="description"
-        content="Còn bao nhiêu ngày nữa đến Tết Nguyên Đán Giáp Thìn 2024 ? Đồng hồ đếm ngược đến tết 2024" />
+        content="Còn bao nhiêu ngày nữa đến Tết Nguyên Đán? Đồng hồ đếm ngược đến Tết, tự động cập nhật theo từng năm âm lịch.">
 
-    <meta property="og:title" content="Đếm ngược đến Tết Nguyên Đán Giáp Thìn 2024" />
-
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Đếm Ngược Đến Tết">
+    <meta property="og:title" content="Đếm ngược đến Tết Nguyên Đán">
     <meta property="og:description"
-        content="Còn bao nhiêu ngày nữa đến Tết Nguyên Đán Giáp Thìn 2024 ? Đồng hồ đếm ngược đến tết 2024" />
+        content="Còn bao nhiêu ngày nữa đến Tết Nguyên Đán? Đồng hồ đếm ngược đến Tết, tự động cập nhật theo từng năm.">
+    <meta property="og:url" content="https://countdown.minhhieuphamit.site/">
+    <meta property="og:image" content="https://countdown.minhhieuphamit.site/thumbnail.jpg">
+    <link rel="canonical" href="https://countdown.minhhieuphamit.site/">
 
-    <meta property="og:url" content="minhhieuphamit.github.io/coundown2024" />
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
 
-    <meta property="og:site_name" content="Đếm Ngược Đến Tết" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&display=swap&subset=vietnamese"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 
-    <meta property="og:image"
-        content="https://hinhanhdephd.com/wp-content/uploads/2019/12/hinh-nen-chuc-mung-nam-moi-2021-24-min.jpg" />
-    <script data-ad-client="ca-pub-1159105140387848" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <script src='jquery-3.2.1.min.js'></script>
-
-    <script src="js.js"></script>
-
+    <!-- Google Tag Manager -->
     <script>
         (function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true;
-            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-NT7TLWH');
     </script>
+    <script data-ad-client="ca-pub-1159105140387848" async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
-    <link rel="stylesheet" href="/styles.css">
-
-    <link href="https://fonts.googleapis.com/css?family=Dancing+Script:400,700&amp;subset=vietnamese" rel="stylesheet">
+    <script src="js/lunar.js" defer></script>
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NT7TLWH" height="0" width="0"
-            style="display:none;visibility:hidden">
-        </iframe>
+            style="display:none;visibility:hidden"></iframe>
+        <p class="noscript">Vui lòng bật JavaScript để xem đồng hồ đếm ngược.</p>
     </noscript>
 
-    <div id="main">
-        <h1 id="tetornot" class="">Đếm ngược đến tết nguyên đán</h1>
+    <canvas id="petals" aria-hidden="true"></canvas>
 
-        <h2 id="tet" class=""></h2>
+    <main id="main">
+        <p id="status" class="status">Đếm ngược đến Tết Nguyên Đán</p>
 
-        <h3 id="thisNewYear"></h3>
+        <div class="year-nav">
+            <button type="button" id="prev-year" class="nav-btn" aria-label="Năm trước">‹</button>
+            <h1 id="tet-name" class="tet-name">
+                <span id="tet-emoji" class="emoji" aria-hidden="true"></span>
+                <span id="tet-title">Tết Nguyên Đán</span>
+            </h1>
+            <button type="button" id="next-year" class="nav-btn" aria-label="Năm sau">›</button>
+        </div>
 
-        <div class="clearfix">
+        <p id="tet-date" class="tet-date">&nbsp;</p>
 
-            <div class="clock">
-                <div id="days" class="num">&nbsp;</div>
-                <div id="days-text" class="text">Ngày</div>
+        <div class="clock" role="timer" aria-label="Thời gian còn lại">
+            <div class="cell">
+                <div id="days" class="num">--</div>
+                <div id="days-text" class="label">Ngày</div>
             </div>
-
-            <div class="clock">
-                <div id="hours" class="num">&nbsp;</div>
-                <div id="hours-text" class="text">Giờ</div>
+            <div class="cell">
+                <div id="hours" class="num">--</div>
+                <div id="hours-text" class="label">Giờ</div>
             </div>
-
-            <div class="clock">
-                <div id="mins" class="num">&nbsp;</div>
-                <div id="mins-text" class="text">Phút</div>
+            <div class="cell">
+                <div id="mins" class="num">--</div>
+                <div id="mins-text" class="label">Phút</div>
             </div>
-
-            <div class="clock">
-                <div id="secs" class="num">&nbsp;</div>
-                <div id="secs-text" class="text">Giây</div>
+            <div class="cell">
+                <div id="secs" class="num">--</div>
+                <div id="secs-text" class="label">Giây</div>
             </div>
         </div>
 
-        <div id='autoplay'>
-            <audio controls autoplay loop>
-                <source src="nhactet.mp3" type="audio/mp3" />
-                <p>If you can read this, your browser does not support the audio element.</p>
-            </audio>
+        <p id="wish" class="wish" hidden></p>
+
+        <div class="actions">
+            <button type="button" id="today-btn" class="pill" hidden>⟲ Về Tết sắp tới</button>
+            <button type="button" id="music-btn" class="pill" aria-pressed="false">🔈 Bật nhạc</button>
+            <button type="button" id="share-btn" class="pill">🔗 Chia sẻ</button>
         </div>
 
-    </div>
+        <section class="upcoming" aria-labelledby="upcoming-title">
+            <h2 id="upcoming-title">Lịch Tết các năm tới</h2>
+            <ul id="upcoming-list"></ul>
+        </section>
+    </main>
 
+    <footer class="footer">
+        Giờ Tết tính theo giờ Việt Nam (UTC+7) · Âm lịch theo thuật toán của Hồ Ngọc Đức
+    </footer>
+
+    <audio id="music" src="nhactet.mp3" loop preload="none"></audio>
 </body>
 
 </html>
