@@ -189,11 +189,14 @@
   });
 
   // ---- Nhạc Tết ----
-  // Tự phát nhạc khi vào trang. Trình duyệt thường chặn phát nhạc có tiếng khi người dùng
-  // chưa tương tác, nên nếu bị chặn thì nhạc sẽ bật ở lần chạm / bấm / gõ phím đầu tiên.
-  // Nếu người dùng đã chủ động tắt nhạc thì lần sau vào trang sẽ không tự phát nữa.
+  // Tự phát nhạc khi vào trang. Trình duyệt (Chrome, Edge, Safari...) chặn phát nhạc có tiếng
+  // khi người xem chưa tương tác với trang; khi đó hiện lời nhắc và bật nhạc ngay ở lần
+  // bấm / chạm / gõ phím đầu tiên. Nếu người xem đã chủ động tắt nhạc thì lần sau không tự phát.
   var MUSIC_KEY = "tet-music-off";
-  var UNLOCK_EVENTS = ["pointerdown", "keydown", "touchstart"];
+  // Các sự kiện trình duyệt coi là "người dùng đã tương tác" (cho phép phát âm thanh)
+  var UNLOCK_EVENTS = ["pointerdown", "mousedown", "pointerup", "touchend", "click", "keydown"];
+  var hint = $("music-hint");
+  var waitingForGesture = false;
 
   function setMusicState(playing) {
     el.music.setAttribute("aria-pressed", String(playing));
@@ -216,24 +219,28 @@
     return p && p.then ? p : Promise.resolve();
   }
 
-  function stopUnlockListeners() {
+  function waitForGesture(on) {
+    waitingForGesture = on;
+    hint.hidden = !on;
     UNLOCK_EVENTS.forEach(function (type) {
-      document.removeEventListener(type, unlockMusic, true);
+      if (on) document.addEventListener(type, unlockMusic, true);
+      else document.removeEventListener(type, unlockMusic, true);
     });
   }
 
   function unlockMusic(e) {
     // Bấm vào chính nút nhạc thì để nút tự xử lý
-    if (e && e.target && e.target.closest && e.target.closest("#music-btn")) return;
-    stopUnlockListeners();
-    if (el.audio.paused) playMusic().catch(function () {});
+    if (e.target && e.target.closest && e.target.closest("#music-btn")) return;
+    if (!waitingForGesture || !el.audio.paused) return;
+    // Chỉ thôi chờ khi nhạc phát được thật; nếu sự kiện này chưa đủ "quyền" thì chờ sự kiện sau
+    playMusic().then(function () { waitForGesture(false); }, function () {});
   }
 
   el.audio.addEventListener("play", function () { setMusicState(true); });
   el.audio.addEventListener("pause", function () { setMusicState(false); });
 
   el.music.addEventListener("click", function () {
-    stopUnlockListeners();
+    waitForGesture(false);
     if (el.audio.paused) {
       rememberMusicOff(false);
       playMusic().catch(function () { setMusicState(false); });
@@ -244,11 +251,7 @@
   });
 
   if (!musicWasTurnedOff()) {
-    playMusic().catch(function () {
-      UNLOCK_EVENTS.forEach(function (type) {
-        document.addEventListener(type, unlockMusic, true);
-      });
-    });
+    playMusic().catch(function () { waitForGesture(true); });
   }
 
   // ---- Chia sẻ ----
